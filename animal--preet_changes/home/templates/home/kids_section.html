@@ -1,0 +1,249 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Kids Corner{% endblock %}
+
+{% block content %}
+<div class="section-header kids-section bg-warning text-white rounded p-5 mb-4">
+    <div class="container">
+        <h1 class="display-4">Kids Corner</h1>
+        <p class="lead">Discover amazing animal facts in a fun and friendly way!</p>
+    </div>
+</div>
+
+<!-- Featured Animals for Kids -->
+{% if featured_animals %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">Popular Animals</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for animal in featured_animals %}
+        <div class="col">
+            {% include 'home/includes/animal_card.html' with animal=animal section='kids' %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Categories for Kids -->
+<section class="mb-5">
+    <h2 class="section-title mb-4">Animal Categories</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for category in categories %}
+        <div class="col">
+            <!-- Use the dynamic URL pattern -->
+            <a href="{% url 'category_view' 'kids' category.slug %}" class="text-decoration-none">
+                <div class="card h-100 category-card">
+                    <div class="card-body text-center">
+                        <div class="category-icon mb-3">
+                            <i class="fas fa-paw fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted">{{ category.description|default:"Explore animals in this category"|truncatewords:10 }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Fun Facts Section -->
+<section class="mb-5">
+    <h2 class="section-title mb-4">Did You Know?</h2>
+    <div class="card bg-light">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Fun Animal Facts:</h4>
+                    <ul class="fun-facts-list">
+                        <li>Koalas sleep up to 22 hours a day!</li>
+                        <li>Giraffes have the same number of neck bones as humans.</li>
+                        <li>Octopuses have three hearts.</li>
+                        <li>Dolphins sleep with one eye open.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="{% static 'home/img/kids-mascot.png' %}" alt="Animal Mascot" class="img-fluid rounded" style="max-height: 200px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section - Same as Scholars */
+    .hero-section {
+        position: relative;
+        height: 600px;
+        background: url('/media/animals/fmck.jpg') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+    }
+
+    /* Fun Facts Section - Same as Scholars */
+    .fun-facts-carousel {
+        background: url('/media/animals/didyouknow.jpg') center/cover no-repeat;
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        margin: 50px 0;
+        text-align: center;
+        box-shadow: var(--shadow-md);
+        position: relative;
+    }
+
+    .facts-container {
+        background: rgba(255, 255, 255, 0.9);
+        position: relative;
+        min-height: 120px;
+        margin: 30px 0;
+        padding: 20px;
+        border-radius: var(--radius-md);
+        color: grey;
+        font-size: 1.5rem;
+    }
+
+    .fact-slide {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .fact-slide.active {
+        display: block;
+    }
+
+    /* Category Section - Updated to match Scholars */
+    .categories-section {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        padding: 50px;
+    }
+
+    .category-card {
+        width: 400px;
+        height: 500px;
+        overflow: hidden;
+        border-radius: 15px;
+        box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+        text-align: center;
+        background: white;
+        padding: 20px;
+    }
+
+    .category-card:hover {
+        transform: scale(1.05);
+    }
+
+    .category-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .category-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .category-card h3 {
+        margin-top: 15px;
+        font-size: 1.8rem;
+        color: black;
+    }
+
+    .explore-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 12px 25px;
+        background: #ff5733;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+    }
+
+    .explore-btn:hover {
+        background: #c0392b;
+    }
+
+    /* Fun Facts Navigation Dots - Same as Scholars */
+    .fact-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .fact-dot {
+        width: 10px;
+        height: 10px;
+        background: #ccc;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .fact-dot.active {
+        background: #ff5733;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.fact-slide');
+        const dotsContainer = document.querySelector('.fact-dots');
+
+        // Create dots for each slide
+        slides.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.classList.add('fact-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        // Show a specific slide
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove("active"));
+            document.querySelectorAll('.fact-dot').forEach(dot => dot.classList.remove("active"));
+
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add("active");
+            document.querySelectorAll('.fact-dot')[currentSlide].classList.add("active");
+        }
+
+        // Automatically switch slides
+        setInterval(() => showSlide(currentSlide + 1), 5000);
+
+        // Show the first slide initially
+        showSlide(0);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+    <h1 class="display-4">Welcome to Animal Encyclopedia</h1>
+    <p class="lead">Discover the amazing world of animals with detailed facts and information.</p>
+    <hr class="my-4 bg-white">
+    <p>Explore our comprehensive collection of animals from all habitats.</p>
+    <a class="btn btn-light btn-lg" href="#featured" role="button">Explore Animals</a>
+</div>
+
+<!-- Section Cards -->
+<div class="row mb-5">
+    <div class="col-md-6 mb-4 mb-md-0">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body text-center py-5">
+                <h2 class="card-title">Kids Corner</h2>
+                <p class="card-text">Fun animal facts for young explorers!</p>
+                <a href="{% url 'kids_section' %}" class="btn btn-light">Explore</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-info h-100">
+            <div class="card-body text-center py-5">
+                <h2 class="card-title">Scholars Hub</h2>
+                <p class="card-text">Detailed scientific information for researchers.</p>
+                <a href="{% url 'scholars_section' %}" class="btn btn-light">Discover</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Animals -->
+<section id="featured" class="mb-5">
+    <h2 class="section-title mb-4">Featured Animals</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for animal in featured_animals %}
+        <div class="col">
+            {% include 'home/includes/animal_card.html' with animal=animal %}
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">No featured animals available at the moment.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="mb-5">
+    <h2 class="section-title mb-4">Browse by Category</h2>
+    <!-- In your category card section, add error handling -->
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for category in categories %}
+        <div class="col">
+            {% comment %}Try to access section safely{% endcomment %}
+            {% url 'category_view' section='scholars' slug=category.slug as fallback_url %}
+            
+            <a href="{% firstof fallback_url '#' %}" class="text-decoration-none">
+                <div class="card h-100 category-card">
+                    <div class="card-body text-center">
+                        <div class="category-icon mb-3">
+                            <i class="fas fa-paw fa-3x"></i>
+                        </div>
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="card-text text-muted">{{ category.description|default:"Explore animals in this category"|truncatewords:10 }}</p>
+                        <span class="badge bg-primary">General</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
